@@ -1,0 +1,7 @@
+{
+	"name": "Seprate Speaker System",
+	"description": "Wouldn't recommend using this as a global mod.",
+	"restart": false,
+	"runsGlobally": true,
+	"color": [161, 161, 161]
+}

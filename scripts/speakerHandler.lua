@@ -64,7 +64,7 @@ local currentSpeakerData = nil
 local function createSpeaker()
 	local createSpeaker = false
 	for index, value in pairs(charsWithSpeakers) do
-		if value.tag == gfName then
+		if (stringStartsWith(dadName, 'gf') and value.tag == dadName) or value.tag == gfName then
 			createSpeaker = true
 			currentSpeakerData = speakerData[value.speaker]
 			break
@@ -75,14 +75,16 @@ end
 
 local function initSpeaker()
 	function create()
+		local charTag = stringStartsWith(dadName, 'gf') and 'dad' or 'gf'
+
 		local data = currentSpeakerData
 		data.init('speaker', defaultGirlfriendX + data.position.x, defaultGirlfriendY + data.position.y) -- init speaker
-		setScrollFactor('speaker', getProperty('gf.scrollFactor.x'), getProperty('gf.scrollFactor.y')) -- jic it gets changed
-		setObjectOrder('speaker', getObjectOrder('gfGroup')) -- set the speaker behind GF
+		setScrollFactor('speaker', getProperty(charTag .. '.scrollFactor.x'), getProperty(charTag .. '.scrollFactor.y')) -- jic it gets changed
+		setObjectOrder('speaker', getObjectOrder(charTag .. 'Group')) -- set the speaker behind GF
 
 		-- Applying the extra position offset.
-		setProperty('gf.x', defaultGirlfriendX + getProperty('gf.positionArray')[1] + data.offset.x)
-		setProperty('gf.y', defaultGirlfriendY + getProperty('gf.positionArray')[2] + data.offset.y)
+		setProperty(charTag .. '.x', defaultGirlfriendX + getProperty(charTag .. '.positionArray')[1] + data.offset.x)
+		setProperty(charTag .. '.y', defaultGirlfriendY + getProperty(charTag .. '.positionArray')[2] + data.offset.y)
 	end
 
 	if luaSpriteExists('speaker') then
